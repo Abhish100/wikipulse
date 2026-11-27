@@ -1,0 +1,36 @@
+services:
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+    ports:
+      - "19092:19092"
+
+  console:
+    image: redpandadata/console:latest
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+    ports:
+      - "8090:8080"
+    depends_on:
+      - redpanda
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    environment:
+      # local practice credentials only
+      AWS_ACCESS_KEY_ID: admin
+      AWS_SECRET_ACCESS_KEY: localsecret
+      S3_BUCKET: warehouse
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - seaweed-data:/data
+
+volumes:
+  seaweed-data:

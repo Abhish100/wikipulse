@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: silver_wiki_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_time_utc
+        data_tests: [not_null]
+      - name: wiki
+        data_tests: [not_null]
+
+  - name: gold_wiki_activity
+    columns:
+      - name: wiki
+        data_tests: [unique, not_null]
+
+  - name: gold_events_per_minute
+    columns:
+      - name: event_minute
+        data_tests: [unique, not_null]

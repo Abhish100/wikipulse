@@ -1,0 +1,19 @@
+# environments and secrets
+.venv/
+.venv-dagster/
+.env
+
+# local data
+*.duckdb
+*.duckdb.wal
+catalog.db
+data/
+
+# generated files
+__pycache__/
+logs/
+target/
+dbt_packages/
+.user.yml
+.tmp_dagster_home*/
+.dagster/

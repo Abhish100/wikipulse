@@ -1,0 +1,7 @@
+wikipulse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: wikipulse.duckdb   # relative to the folder you run dbt from
+      threads: 1
